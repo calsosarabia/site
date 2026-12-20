@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco Calso Sarabia | Project Library</title>
+<meta name="description" content="[One-sentence description of your site.]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:wght@500;600&family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">MARCO CALSO SARABIA</div>
+  <nav><a href="#about">ABOUT</a><a href="#shelves">SHELVES</a><a href="#ledger">LEDGER</a></nav>
+</header>
+
+<!-- EDIT: your bio, links, and photo. To use a photo, replace the [Photo] div with: <img class="portrait" src="media/your-photo.jpg" alt="Your name"> -->
+<section id="about" class="about">
+  <div class="ph portrait">[Photo]</div>
+  <div class="grow">
+    <div class="lab">About me</div>
+    <p>[Short bio: who you are, what you study or build, and what you are looking for.]</p>
+  </div>
+  <div class="contact">
+    <a href="https://www.linkedin.com/in/marco-calso-sarabia/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:mcalso0704@gmail.com">Email</a>
+    <a href="https://github.com/calsosarabia" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<section id="shelves" aria-label="Project shelf">
+  <div class="row" id="shelf"></div>
+  <div class="plank"></div>
+</section>
+
+<section id="reading" class="reading" aria-live="polite"></section>
+
+<section id="ledger" class="ledger">
+  <h2>The ledger</h2>
+  <p class="muted">Select a project to pull it off the shelf.</p>
+  <div id="ledger-rows"></div>
+</section>
+
+<footer class="foot"><span>© 2026 Marco Calso Sarabia</span><a href="#shelves">Back to the shelves</a></footer>
+</div>
+<script src="scripts/script.js"></script>
+</body>
+</html>
