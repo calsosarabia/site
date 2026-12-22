@@ -14,7 +14,7 @@ const PROJECTS = [
     title: 'Subassembly Testing and Verification - Lunabotics \'27',
     blurb: 'There had never been a testing stack during preliminary design-- I designed and implemented one.',   // one line, shown in the ledger
     role: 'Testing Lead', years: '2026-27', status: 'In-Progress',
-    tools: 'NASA V-Model · Requirement Traceability',
+    tools: 'NASA V-Model, Requirement Traceability',
     summary: 'I direct all design-cycle testing and requirement verification in tandem with Preliminary Design. We started monthly testing on Low Fidelity Prototypes supporting iteration of mechanical subassemblies.',
     highlights: [
       'Led the team through Development Testing of Collection, Deposition, and Drivetrain.',
@@ -42,19 +42,36 @@ const PROJECTS = [
     docs: null    // example: { url: 'media/report.pdf' }  (shows the documentation button)
   },
   {
-    category: 'Rocketry',
-    short: 'Project 03',                         // text on the book spine and cover (keep it short)
-    title: '[Project title]',
-    blurb: '[Short description of the project.]',   // one line, shown in the ledger
-    role: '[Your role]', years: '[YEAR]', status: '[Complete / In progress]',
-    tools: '[Software · materials · processes]',
-    summary: '[Two or three sentences summarizing what the project is, why you made it, and the result.]',
+    category: 'Robotics',
+    short: 'Rover Drivetrain Research',                         // text on the book spine and cover (keep it short)
+    title: 'Lunar Rover Drivetrain Research - Lunabotics \'26',
+    blurb: 'Ground Interface Systems Evaluation. Analysis of track and wheel configurations for lunar rovers.',   // one line, shown in the ledger
+    role: 'Researcher', years: '2025', status: 'Complete',
+    tools: 'Trade Studies, LaTeX',
+    summary: 'I conducted component literature review and trade studies on 5 drivetrain configurations, ultimately advocating for the Neutral Steering Track.',
     highlights: [
-      '[Key result or detail]',
-      '[Key result or detail]'
+      'Evaluated each variant on 5 Relevant Design Objectives: Regolith Interference, Contact Surface, Mass, Steerability, and Propensity to Failure.',
+      'Made an ultimate recommendation weighing scoring, criterion importance, and existing infrastructure.'
     ],
     images: [],   // example: [{ src: 'media/photo1.jpg', caption: 'Caption' }]
-    docs: null    // example: { url: 'media/report.pdf' }  (shows the documentation button)
+    docs: { url: 'media/Illinois Robotics in Space (IRIS) - Ground Interface System Recommendation.pdf' }    // example: { url: 'media/report.pdf' }  (shows the documentation button)
+  },
+  {
+    category: 'Rocketry',
+    short: 'Detachable Ignition',                         // text on the book spine and cover (keep it short)
+    title: 'Shear Pin Detachable Ignition System - Mk1 Liquid Rocket Engine',
+    blurb: 'Tested, Redesigned, and Printed a Detachable Ignition System for a Liquid Rocket Engine.',   // one line, shown in the ledger
+    role: 'Mk1 Engine Ignition Lead', years: '2026', status: 'Complete',
+    tools: 'Siemens NX, OnShape, BambuLab, Testing',
+    summary: 'Redesigned, verified, and deployed a detachable Ignition System for the Overture Mk1 Liquid Rocket Engine. The ignition system is attached to the closure flange via shear pins, which are designed to break at loads exceeding 23.4N.',
+    highlights: [
+      'Calculated desired Component load to be 7.8N (23.4N of kickback from the solid ignition motor, divided by 3 shear pins).',
+      'Calculated a minimum diameter of 0.45 mm (see calculations in documentation).',
+      'Printed and Tested shear pins with varying sizes (DIA 1, 2, 3, 4mm) as Components; 2mm DIA moved onto second cycle Component Testing.',
+      'Trialed DIA 2.25, 2.50, and 2.75mm shear pins as Components, and Verified the 2.25mm DIA pin as an Assembly mounted to the engine prior to deployment (hotfire).'
+    ],
+    images: [{src: 'media/LRI-attached-ign.jpg', caption: 'Ignition System is shown attached to the closure flange (at ENG FWD) via Shear Pins (shown in white) at 12\', 3\', and 9\' o\'clock positions.'}],   // example: [{ src: 'media/photo1.jpg', caption: 'Caption' }]
+    docs: { url: 'media/lri-om1-ign-doc.pdf' }    // example: { url: 'media/report.pdf' }  (shows the documentation button)
   },
   {
     category: 'Rocketry',
@@ -146,8 +163,8 @@ function buildShelf() {
 
 function buildLedger() {
   $('ledger-rows').innerHTML = PROJECTS.map((p, i) => {
-    const thumb = p.images.length ? `<img src="${p.images[0].src}" alt="">` : '[Photo]';
-    return `<a class="lr" href="#shelves" data-i="${i}"><span class="no">${num(i)}</span><span class="th">${thumb}</span>
+    const thumb = p.images?.length ? `<span class="th"><img src="${p.images[0].src}" alt=""></span>` : '';
+    return `<a class="lr" href="#shelves" data-i="${i}"><span class="no">${num(i)}</span>${thumb}
       <span class="grow"><span class="tt">${p.title}</span><span class="ts">${p.blurb}</span></span>
       <span class="lab">${p.category}</span></a>`;
   }).join('');
@@ -155,19 +172,30 @@ function buildLedger() {
 }
 
 function render(p, i) {
-  const media = p.images.length
-    ? p.images.map((m) => `<figure class="photo"><div class="ph"><img src="${m.src}" alt="${m.caption}"></div><figcaption>${m.caption}</figcaption></figure>`).join('')
-    : '<figure class="placeholder"><div class="ph">[Add photos in script.js]</div></figure>'.repeat(3);
-  const action = p.docs
-    ? `<a class="btn" href="${p.docs.url}" target="_blank" rel="noopener">LEARN MORE: OPEN FULL DOCUMENTATION</a>`
+  const media = p.images?.length
+    ? `<div class="media">${p.images.map((m) => `<figure class="photo"><div class="ph"><img src="${m.src}" alt="${m.caption}"></div><figcaption>${m.caption}</figcaption></figure>`).join('')}</div>`
     : '';
+  const action = p.docs
+    ? `<button class="btn" id="doc-btn" aria-expanded="false">LEARN MORE: OPEN FULL DOCUMENTATION</button>`
+    : '<span class="muted">Full documentation coming soon.</span>';
+      
   $('reading').innerHTML = `<div class="rtop"><div class="rtext">
       <div class="lab">Now reading · ${p.category} · No. ${num(i)}</div>
       <h2>${p.title}</h2><p>${p.summary}</p>
       <ul>${p.highlights.map((h) => `<li>${h}</li>`).join('')}</ul>${action}</div>
     <div class="card"><div class="cr"><b>Type</b><span>${p.category}</span></div><div class="cr"><b>Role</b><span>${p.role}</span></div>
       <div class="cr"><b>Year</b><span>${p.years}</span></div><div class="cr"><b>Tools</b><span>${p.tools}</span></div>
-      <div class="cr"><b>Status</b><span>${p.status}</span></div></div></div><div class="media">${media}</div>`;
+      <div class="cr"><b>Status</b><span>${p.status}</span></div></div></div><div class="docview" id="docview" hidden><iframe title="Documentation: ${p.title}"></iframe>
+<p class="muted">Trouble reading it here? <a href="${p.docs ? p.docs.url : '#'}" target="_blank" rel="noopener">Open in a new tab</a> or <a href="${p.docs ? p.docs.url : '#'}" download>download a copy</a>.</p></div>${media}`;
+const btn = $('doc-btn');
+if (btn) btn.addEventListener('click', () => {
+  const box = $('docview'), frame = box.querySelector('iframe');
+  const opening = box.hidden;
+  if (opening && !frame.getAttribute('src')) frame.src = p.docs.url;
+  box.hidden = !opening;
+  btn.setAttribute('aria-expanded', opening);
+  btn.textContent = opening ? 'CLOSE DOCUMENTATION' : 'LEARN MORE: OPEN FULL DOCUMENTATION';
+});
 }
 
 function select(i) {
