@@ -36,7 +36,8 @@ const PROJECTS = [
     summary: 'As subassembly lead, I conducted and finalized the selection and design of the IRIS \'26 Storage and Deposition system. Before ultimately designing a dual-actuator dumptruck assembly, we evaluated rack-and-pinion, garage-door, and dump-truck material release mechanisms.',
     highlights: [
       'Conducted trade studies evaulating three systems on Complexity, Weight, and Reliability.',
-      'Considering regolith interference, we selected a dump mechanism due to concerns with cycle repetition, sealing, and mass.'
+      'Considering regolith interference, we selected a dump mechanism due to concerns with cycle repetition, sealing, and mass.',
+      'Drafted documentation detailing the implementation or consideration of reviewer feedback from control gate reviews. The full final paper was awarded the Rocket Award for Accelerating Systems Engineering Mastery.'
     ],
     images: [{src: 'media/IRIS26-competition-robot.jpg', caption: 'Lunar Rover at Competition'}],   // example: [{ src: 'media/photo1.jpg', caption: 'Caption' }]
     docs: null    // example: { url: 'media/report.pdf' }  (shows the documentation button)
@@ -75,48 +76,51 @@ const PROJECTS = [
   },
   {
     category: 'Rocketry',
-    short: 'Project 04',                         // text on the book spine and cover (keep it short)
-    title: '[Project title]',
-    blurb: '[Short description of the project.]',   // one line, shown in the ledger
-    role: '[Your role]', years: '[YEAR]', status: '[Complete / In progress]',
-    tools: '[Software · materials · processes]',
-    summary: '[Two or three sentences summarizing what the project is, why you made it, and the result.]',
+    short: 'Thrust Modeling',                         // text on the book spine and cover (keep it short)
+    title: 'Thrust Controller Modeling',
+    blurb: 'Simulation for fuel efficiency and soft-landing success of a 1-D lunar lander under various thrust profiles.',   // one line, shown in the ledger
+    role: 'Researcher', years: '2026', status: 'Complete',
+    tools: 'MATLAB',
+    summary: 'I modeled several Thrust Control Systems for a 1-D lander, and built a simulation that computes simulation-long arrays for time, height, velocity, thrust, and mass from initial scenario and engine parameters.',
     highlights: [
-      '[Key result or detail]',
-      '[Key result or detail]'
+      'Error-based controllers seem to be a great fit for flight-corrective and orbital integrity.',
+      'Energy-based controllers are efficient, but may be unforgiving to altimeter error as it computes required Thrust(height, velocity).',
+      'Bang-bang (On-Off) controllers ideally are most fuel-efficient, but are unforgiving to startup and shutdown disturbances and seem largely impractical for landing scenarios.'
     ],
     images: [],   // example: [{ src: 'media/photo1.jpg', caption: 'Caption' }]
-    docs: null    // example: { url: 'media/report.pdf' }  (shows the documentation button)
+    docs: { url: 'media/ThrustControllerModeling.pdf' }  // (shows the documentation button)
   },
   {
     category: 'Space Systems',
-    short: 'Project 05',                         // text on the book spine and cover (keep it short)
-    title: '[Project title]',
-    blurb: '[Short description of the project.]',   // one line, shown in the ledger
+    short: 'ISS Model',                         // text on the book spine and cover (keep it short)
+    title: 'International Space Station Model',
+    blurb: '1:1 Scale NX Siemens CAD model of the International Space Station',   // one line, shown in the ledger
     role: '[Your role]', years: '[YEAR]', status: '[Complete / In progress]',
     tools: '[Software · materials · processes]',
-    summary: '[Two or three sentences summarizing what the project is, why you made it, and the result.]',
+    summary: 'I modeled the International Space Station (1:1 Scale in NX Siemens) with animated Dual Joint Solar Arrays and decals for surface-details. I also got to learn more about each of the modules, their functions, and went down a rabbit hole of docking port variations.',
     highlights: [
-      '[Key result or detail]',
-      '[Key result or detail]'
+      'Achieved ±4.12% error (RMS) for General Truss Segment Dimensions.',
+      'Used pixel count for exact relative dimensioning from ESA profile views.',
+      'Presented project renderings and modeling methodology to Aerospace Engineering Classmates and Professor.'
     ],
-    images: [],   // example: [{ src: 'media/photo1.jpg', caption: 'Caption' }]
-    docs: null    // example: { url: 'media/report.pdf' }  (shows the documentation button)
+    images: [{src: 'media/ISSAssemblyDG.jpg', caption: 'Full Assembly Rendering from NX Siemens.'}, {src: 'media/ISSUnityDG.jpg', caption: 'Closeup Rendering of the docked Unity Module.'}],   // example: [{ src: 'media/photo1.jpg', caption: 'Caption' }]
+    docs: { url: 'media/ISSFinalPresentation.pdf' }      // (shows the documentation button)
   },
   {
     category: 'Space Systems',
-    short: 'Project 06',                         // text on the book spine and cover (keep it short)
-    title: '[Project title]',
-    blurb: '[Short description of the project.]',   // one line, shown in the ledger
-    role: '[Your role]', years: '[YEAR]', status: '[Complete / In progress]',
-    tools: '[Software · materials · processes]',
-    summary: '[Two or three sentences summarizing what the project is, why you made it, and the result.]',
+    short: 'Brand Identity in LEO',                         // text on the book spine and cover (keep it short)
+    title: 'Establishing Brand Identity in Low Earth Orbit',
+    blurb: 'Commented on the rising industry of human-centered LEO providers.',   // one line, shown in the ledger
+    role: 'Author', years: '2026', status: 'Complete',
+    tools: 'Microsoft Word',
+    summary: 'I wrote an article about the transformation of the spacecraft industry towards mass-access to LEO. Primarily, I concentrated on the following topics:',
     highlights: [
-      '[Key result or detail]',
-      '[Key result or detail]'
+      'The changing role of humans from astronauts to customers.',
+      'The prioritization of cosmetic comfort and wellness of space-tourists;',
+      'The current change of revenue from grants to everyday consumers. '
     ],
     images: [],   // example: [{ src: 'media/photo1.jpg', caption: 'Caption' }]
-    docs: null    // example: { url: 'media/report.pdf' }  (shows the documentation button)
+    docs: { url: 'media/EstablishingBrandIdentityInLEO.pdf' }    // example: (shows the documentation button)
   }
 ];
 
